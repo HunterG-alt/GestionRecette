@@ -1,0 +1,40 @@
+{% extends 'recette/base.html' %}
+
+{% block title %}Supprimer une Recette{% endblock %}
+
+{% block content %}
+<h1>Supprimer une Recette</h1>
+
+<p>Êtes-vous sûr de vouloir supprimer la recette suivante ?</p>
+
+<table class="table">
+    <tr>
+        <th>Immatriculation :</th>
+        <td>{{ recette.immatriculation }}</td>
+    </tr>
+    <tr>
+        <th>Nom du chauffeur :</th>
+        <td>{{ recette.nom_chauffeur }}</td>
+    </tr>
+    <tr>
+        <th>Montant :</th>
+        <td>{{ recette.montant }} €</td>
+    </tr>
+    <tr>
+        <th>Date :</th>
+        <td>{{ recette.date_recette }}</td>
+    </tr>
+    {% if recette.note %}
+    <tr>
+        <th>Note :</th>
+        <td>{{ recette.note }}</td>
+    </tr>
+    {% endif %}
+</table>
+
+<form method="post" style="margin-top: 20px;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+    <a href="{% url 'recette_list' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

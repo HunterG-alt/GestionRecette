@@ -1,0 +1,56 @@
+{% extends 'recette/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.montant.id_for_label }}">Montant (€) :</label>
+        {{ form.montant }}
+        {% if form.montant.errors %}
+            <div style="color: red;">{{ form.montant.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.immatriculation.id_for_label }}">Immatriculation :</label>
+        {{ form.immatriculation }}
+        {% if form.immatriculation.errors %}
+            <div style="color: red;">{{ form.immatriculation.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.nom_chauffeur.id_for_label }}">Nom du chauffeur :</label>
+        {{ form.nom_chauffeur }}
+        {% if form.nom_chauffeur.errors %}
+            <div style="color: red;">{{ form.nom_chauffeur.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.date_recette.id_for_label }}">Date de la recette :</label>
+        {{ form.date_recette }}
+        {% if form.date_recette.errors %}
+            <div style="color: red;">{{ form.date_recette.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        <label for="{{ form.note.id_for_label }}">Note (optionnel) :</label>
+        {{ form.note }}
+        {% if form.note.errors %}
+            <div style="color: red;">{{ form.note.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{% url 'recette_list' %}" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+{% endblock %}

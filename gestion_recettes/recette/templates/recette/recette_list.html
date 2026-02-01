@@ -1,0 +1,41 @@
+{% extends 'recette/base.html' %}
+
+{% block title %}Liste des Recettes{% endblock %}
+
+{% block content %}
+<h1>Liste des Recettes</h1>
+
+<a href="{% url 'recette_create' %}" class="btn btn-success">Ajouter une recette</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Immatriculation</th>
+            <th>Nom du chauffeur</th>
+            <th>Montant</th>
+            <th>Date</th>
+            <th>Note</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for recette in recettes %}
+        <tr>
+            <td>{{ recette.immatriculation }}</td>
+            <td>{{ recette.nom_chauffeur }}</td>
+            <td>{{ recette.montant }} €</td>
+            <td>{{ recette.date_recette }}</td>
+            <td>{{ recette.note|truncatechars:50 }}</td>
+            <td>
+                <a href="{% url 'recette_update' recette.pk %}" class="btn btn-warning">Modifier</a>
+                <a href="{% url 'recette_delete' recette.pk %}" class="btn btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Aucune recette trouvée.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
